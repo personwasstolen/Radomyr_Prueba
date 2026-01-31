@@ -1,0 +1,1263 @@
+{% doc %}
+  @prompt
+    Create a custom header section for a Shopify store with the following layout:
+    
+    TOP ROW:
+    - Left side: Logo area
+    - Center: Prominent search bar with placeholder text "Buscar" (styled as an oval/rounded rectangle with search icon on the right)
+    - Right side: 6 icons in a horizontal row, each with a small text label underneath:
+      1. Location/region selector icon with dynamic location text below
+      2. Star icon with "EL CLUB" text below
+      3. Location pin icon with "TIENDAS" text below
+      4. Heart icon with "FAVORITOS" text below
+      5. User/account icon with "INICIAR SESIÓN" text below
+      6. Shopping cart icon with "MI CESTA" text below and cart count badge
+    
+    BOTTOM ROW:
+    - Full-width navigation menu bar with customizable menu links
+    
+    Style requirements:
+    - Clean, modern design similar to the reference image
+    - Icons should be white on a dark blue background
+    - Search bar should be prominent with rounded edges
+    - Icons should be evenly spaced with labels centered underneath
+    - Menu bar should support dropdown menus
+    - Responsive design that works on mobile devices
+    - All text and links should be customizable through theme settings, podrias hacer que el logo, la sección con los icons y la barra de buscar este a mismo nivel?(ubicados todos horizontalmente con la barra en el medio y que sea mas pequeña, logo a la derecha y que tambien sea mas pequeño y los iconos están hechos perfectamente y me gustaría que solo los trasladase a la parte derecha, el menu esta hecho bien y que quede como esta ahora, gracias), okay now could you make the logo 3 times smaller, make the lettering beneath the icons on the right smaller and reduce the spacing between them and make them closer to the right edge? also, I want the menu to be full width, because now there are white paddings on the both sides. and in the menu underneath in the sections edades and juguetes I want you to create a dropdown menu with editable text to which I could include links to other areas of the site.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-custom-header-{{ ai_gen_id }} {
+    display: block;
+    width: 100%;
+    background-color: {{ block.settings.background_color }};
+    color: {{ block.settings.text_color }};
+  }
+
+  .ai-custom-header__top-row-{{ ai_gen_id }} {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: {{ block.settings.top_row_padding }}px {{ block.settings.horizontal_padding }}px;
+    gap: 20px;
+  }
+
+  .ai-custom-header__logo-{{ ai_gen_id }} {
+    flex-shrink: 0;
+    flex-basis: auto;
+  }
+
+  .ai-custom-header__logo-image-{{ ai_gen_id }} {
+    display: block;
+    max-height: {{ block.settings.logo_height }}px;
+    width: auto;
+  }
+
+  .ai-custom-header__search-wrapper-{{ ai_gen_id }} {
+    flex-grow: 1;
+    flex-shrink: 1;
+    max-width: {{ block.settings.search_max_width }}px;
+    margin: 0 auto;
+  }
+
+  .ai-custom-header__search-form-{{ ai_gen_id }} {
+    position: relative;
+    width: 100%;
+  }
+
+  .ai-custom-header__search-input-{{ ai_gen_id }} {
+    width: 100%;
+    padding: {{ block.settings.search_padding }}px 50px {{ block.settings.search_padding }}px 20px;
+    border: {{ block.settings.search_border_width }}px solid {{ block.settings.search_border_color }};
+    border-radius: {{ block.settings.search_border_radius }}px;
+    background-color: {{ block.settings.search_background }};
+    color: {{ block.settings.search_text_color }};
+    font-size: {{ block.settings.search_font_size }}px;
+  }
+
+  .ai-custom-header__search-input-{{ ai_gen_id }}::placeholder {
+    color: {{ block.settings.search_placeholder_color }};
+  }
+
+  .ai-custom-header__search-button-{{ ai_gen_id }} {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    color: {{ block.settings.icon_color }};
+  }
+
+  .ai-custom-header__search-icon-{{ ai_gen_id }} {
+    width: {{ block.settings.icon_size }}px;
+    height: {{ block.settings.icon_size }}px;
+  }
+
+  .ai-custom-header__icons-row-{{ ai_gen_id }} {
+    display: flex;
+    align-items: center;
+    gap: {{ block.settings.icon_spacing }}px;
+    flex-shrink: 0;
+    flex-basis: auto;
+  }
+
+  .ai-custom-header__icon-item-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: {{ block.settings.icon_color }};
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+  }
+
+  .ai-custom-header__icon-item-{{ ai_gen_id }}:hover {
+    opacity: 0.7;
+  }
+
+  .ai-custom-header__icon-wrapper-{{ ai_gen_id }} {
+    position: relative;
+    width: {{ block.settings.icon_size }}px;
+    height: {{ block.settings.icon_size }}px;
+    margin-bottom: 4px;
+  }
+
+  .ai-custom-header__icon-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+  }
+
+  .ai-custom-header__cart-badge-{{ ai_gen_id }} {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background-color: {{ block.settings.badge_background }};
+    color: {{ block.settings.badge_text_color }};
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: bold;
+  }
+
+  .ai-custom-header__icon-label-{{ ai_gen_id }} {
+    font-size: {{ block.settings.label_font_size }}px;
+    text-align: center;
+    white-space: nowrap;
+    text-transform: {{ block.settings.label_text_transform }};
+  }
+
+  .ai-custom-header__bottom-row-{{ ai_gen_id }} {
+    background-color: {{ block.settings.menu_background }};
+    border-top: 1px solid {{ block.settings.menu_border_color }};
+  }
+
+  .ai-custom-header__nav-{{ ai_gen_id }} {
+    display: flex;
+    justify-content: {{ block.settings.menu_alignment }};
+    padding: 0;
+  }
+
+  .ai-custom-header__menu-{{ ai_gen_id }} {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: {{ block.settings.menu_item_spacing }}px;
+  }
+
+  .ai-custom-header__menu-item-{{ ai_gen_id }} {
+    position: relative;
+  }
+
+  .ai-custom-header__menu-link-{{ ai_gen_id }} {
+    display: block;
+    padding: {{ block.settings.menu_padding }}px 0;
+    color: {{ block.settings.menu_text_color }};
+    text-decoration: none;
+    font-size: {{ block.settings.menu_font_size }}px;
+    font-weight: {{ block.settings.menu_font_weight }};
+    text-transform: {{ block.settings.menu_text_transform }};
+    transition: color 0.3s ease;
+  }
+
+  .ai-custom-header__menu-link-{{ ai_gen_id }}:hover {
+    color: {{ block.settings.menu_hover_color }};
+  }
+
+  .ai-custom-header__dropdown-{{ ai_gen_id }} {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: {{ block.settings.dropdown_background }};
+    min-width: 200px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+    z-index: 1000;
+    list-style: none;
+    margin: 0;
+    padding: 10px 0;
+  }
+
+  .ai-custom-header__menu-item-{{ ai_gen_id }}:hover .ai-custom-header__dropdown-{{ ai_gen_id }} {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .ai-custom-header__dropdown-item-{{ ai_gen_id }} {
+    margin: 0;
+    padding: 0;
+  }
+
+  .ai-custom-header__dropdown-link-{{ ai_gen_id }} {
+    display: block;
+    padding: 10px 20px;
+    color: {{ block.settings.dropdown_text_color }};
+    text-decoration: none;
+    font-size: {{ block.settings.dropdown_font_size }}px;
+    transition: background-color 0.2s ease;
+  }
+
+  .ai-custom-header__dropdown-link-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.dropdown_hover_background }};
+    color: {{ block.settings.dropdown_hover_text_color }};
+  }
+
+  @media screen and (max-width: 989px) {
+    .ai-custom-header__top-row-{{ ai_gen_id }} {
+      flex-wrap: wrap;
+      padding: {{ block.settings.mobile_padding }}px {{ block.settings.mobile_horizontal_padding }}px;
+    }
+
+    .ai-custom-header__logo-image-{{ ai_gen_id }} {
+      max-height: {{ block.settings.mobile_logo_height }}px;
+    }
+
+    .ai-custom-header__search-wrapper-{{ ai_gen_id }} {
+      order: 3;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .ai-custom-header__icons-row-{{ ai_gen_id }} {
+      gap: {{ block.settings.mobile_icon_spacing }}px;
+    }
+
+    .ai-custom-header__icon-wrapper-{{ ai_gen_id }} {
+      width: {{ block.settings.mobile_icon_size }}px;
+      height: {{ block.settings.mobile_icon_size }}px;
+    }
+
+    .ai-custom-header__icon-label-{{ ai_gen_id }} {
+      font-size: {{ block.settings.mobile_label_font_size }}px;
+    }
+
+    .ai-custom-header__nav-{{ ai_gen_id }} {
+      overflow-x: auto;
+      padding: 0 {{ block.settings.mobile_horizontal_padding }}px;
+    }
+
+    .ai-custom-header__menu-{{ ai_gen_id }} {
+      gap: {{ block.settings.mobile_menu_spacing }}px;
+    }
+
+    .ai-custom-header__menu-link-{{ ai_gen_id }} {
+      font-size: {{ block.settings.mobile_menu_font_size }}px;
+      white-space: nowrap;
+    }
+
+    .ai-custom-header__dropdown-{{ ai_gen_id }} {
+      position: static;
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      box-shadow: none;
+      background-color: {{ block.settings.menu_background }};
+      display: none;
+      min-width: auto;
+    }
+
+    .ai-custom-header__menu-item-{{ ai_gen_id }}.active .ai-custom-header__dropdown-{{ ai_gen_id }} {
+      display: block;
+    }
+  }
+{% endstyle %}
+
+<custom-header-{{ ai_gen_id }} class="ai-custom-header-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-custom-header__top-row-{{ ai_gen_id }}">
+    <div class="ai-custom-header__logo-{{ ai_gen_id }}">
+      {% if block.settings.logo != blank %}
+        <a href="{{ routes.root_url }}">
+          <img
+            src="{{ block.settings.logo | image_url: width: 400 }}"
+            alt="{{ shop.name }}"
+            class="ai-custom-header__logo-image-{{ ai_gen_id }}"
+            width="{{ block.settings.logo.width }}"
+            height="{{ block.settings.logo.height }}"
+            loading="eager"
+          >
+        </a>
+      {% else %}
+        <a href="{{ routes.root_url }}" style="font-size: {{ block.settings.logo_height }}px; font-weight: bold; text-decoration: none; color: {{ block.settings.text_color }};">
+          {{ shop.name }}
+        </a>
+      {% endif %}
+    </div>
+
+    <div class="ai-custom-header__search-wrapper-{{ ai_gen_id }}">
+      <form action="{{ routes.search_url }}" method="get" class="ai-custom-header__search-form-{{ ai_gen_id }}" role="search">
+        <input
+          type="search"
+          name="q"
+          class="ai-custom-header__search-input-{{ ai_gen_id }}"
+          placeholder="{{ block.settings.search_placeholder }}"
+          aria-label="{{ block.settings.search_placeholder }}"
+        >
+        <button type="submit" class="ai-custom-header__search-button-{{ ai_gen_id }}" aria-label="Buscar">
+          <svg class="ai-custom-header__search-icon-{{ ai_gen_id }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <div class="ai-custom-header__icons-row-{{ ai_gen_id }}">
+      {% if block.settings.show_location %}
+        <a href="{{ block.settings.location_link }}" class="ai-custom-header__icon-item-{{ ai_gen_id }}">
+          <div class="ai-custom-header__icon-wrapper-{{ ai_gen_id }}">
+            <svg class="ai-custom-header__icon-{{ ai_gen_id }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+          </div>
+          <span class="ai-custom-header__icon-label-{{ ai_gen_id }}">{{ block.settings.location_text }}</span>
+        </a>
+      {% endif %}
+
+      {% if block.settings.show_club %}
+        <a href="{{ block.settings.club_link }}" class="ai-custom-header__icon-item-{{ ai_gen_id }}">
+          <div class="ai-custom-header__icon-wrapper-{{ ai_gen_id }}">
+            <svg class="ai-custom-header__icon-{{ ai_gen_id }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </div>
+          <span class="ai-custom-header__icon-label-{{ ai_gen_id }}">{{ block.settings.club_text }}</span>
+        </a>
+      {% endif %}
+
+      {% if block.settings.show_stores %}
+        <a href="{{ block.settings.stores_link }}" class="ai-custom-header__icon-item-{{ ai_gen_id }}">
+          <div class="ai-custom-header__icon-wrapper-{{ ai_gen_id }}">
+            <svg class="ai-custom-header__icon-{{ ai_gen_id }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </div>
+          <span class="ai-custom-header__icon-label-{{ ai_gen_id }}">{{ block.settings.stores_text }}</span>
+        </a>
+      {% endif %}
+
+      {% if block.settings.show_favorites %}
+        <a href="{{ block.settings.favorites_link }}" class="ai-custom-header__icon-item-{{ ai_gen_id }}">
+          <div class="ai-custom-header__icon-wrapper-{{ ai_gen_id }}">
+            <svg class="ai-custom-header__icon-{{ ai_gen_id }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </div>
+          <span class="ai-custom-header__icon-label-{{ ai_gen_id }}">{{ block.settings.favorites_text }}</span>
+        </a>
+      {% endif %}
+
+      {% if block.settings.show_account %}
+        <a href="{{ routes.account_url }}" class="ai-custom-header__icon-item-{{ ai_gen_id }}">
+          <div class="ai-custom-header__icon-wrapper-{{ ai_gen_id }}">
+            <svg class="ai-custom-header__icon-{{ ai_gen_id }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </div>
+          <span class="ai-custom-header__icon-label-{{ ai_gen_id }}">{{ block.settings.account_text }}</span>
+        </a>
+      {% endif %}
+
+      {% if block.settings.show_cart %}
+        <a href="{{ routes.cart_url }}" class="ai-custom-header__icon-item-{{ ai_gen_id }}">
+          <div class="ai-custom-header__icon-wrapper-{{ ai_gen_id }}">
+            <svg class="ai-custom-header__icon-{{ ai_gen_id }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <span class="ai-custom-header__cart-badge-{{ ai_gen_id }}" data-cart-count>{{ cart.item_count }}</span>
+          </div>
+          <span class="ai-custom-header__icon-label-{{ ai_gen_id }}">{{ block.settings.cart_text }}</span>
+        </a>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if block.settings.show_menu %}
+    <div class="ai-custom-header__bottom-row-{{ ai_gen_id }}">
+      <nav class="ai-custom-header__nav-{{ ai_gen_id }}" role="navigation">
+        <ul class="ai-custom-header__menu-{{ ai_gen_id }}">
+          {% if block.settings.menu != blank %}
+            {% for link in block.settings.menu.links %}
+              <li class="ai-custom-header__menu-item-{{ ai_gen_id }}">
+                <a href="{{ link.url }}" class="ai-custom-header__menu-link-{{ ai_gen_id }}">
+                  {{ link.title }}
+                </a>
+              </li>
+            {% endfor %}
+          {% endif %}
+
+          {% if block.settings.show_edades_dropdown %}
+            <li class="ai-custom-header__menu-item-{{ ai_gen_id }}">
+              <a href="{{ block.settings.edades_link }}" class="ai-custom-header__menu-link-{{ ai_gen_id }}">
+                {{ block.settings.edades_title }}
+              </a>
+              <ul class="ai-custom-header__dropdown-{{ ai_gen_id }}">
+                {% if block.settings.edades_item_1_text != blank %}
+                  <li class="ai-custom-header__dropdown-item-{{ ai_gen_id }}">
+                    <a href="{{ block.settings.edades_item_1_link }}" class="ai-custom-header__dropdown-link-{{ ai_gen_id }}">
+                      {{ block.settings.edades_item_1_text }}
+                    </a>
+                  </li>
+                {% endif %}
+                {% if block.settings.edades_item_2_text != blank %}
+                  <li class="ai-custom-header__dropdown-item-{{ ai_gen_id }}">
+                    <a href="{{ block.settings.edades_item_2_link }}" class="ai-custom-header__dropdown-link-{{ ai_gen_id }}">
+                      {{ block.settings.edades_item_2_text }}
+                    </a>
+                  </li>
+                {% endif %}
+                {% if block.settings.edades_item_3_text != blank %}
+                  <li class="ai-custom-header__dropdown-item-{{ ai_gen_id }}">
+                    <a href="{{ block.settings.edades_item_3_link }}" class="ai-custom-header__dropdown-link-{{ ai_gen_id }}">
+                      {{ block.settings.edades_item_3_text }}
+                    </a>
+                  </li>
+                {% endif %}
+                {% if block.settings.edades_item_4_text != blank %}
+                  <li class="ai-custom-header__dropdown-item-{{ ai_gen_id }}">
+                    <a href="{{ block.settings.edades_item_4_link }}" class="ai-custom-header__dropdown-link-{{ ai_gen_id }}">
+                      {{ block.settings.edades_item_4_text }}
+                    </a>
+                  </li>
+                {% endif %}
+                {% if block.settings.edades_item_5_text != blank %}
+                  <li class="ai-custom-header__dropdown-item-{{ ai_gen_id }}">
+                    <a href="{{ block.settings.edades_item_5_link }}" class="ai-custom-header__dropdown-link-{{ ai_gen_id }}">
+                      {{ block.settings.edades_item_5_text }}
+                    </a>
+                  </li>
+                {% endif %}
+              </ul>
+            </li>
+          {% endif %}
+
+          {% if block.settings.show_juguetes_dropdown %}
+            <li class="ai-custom-header__menu-item-{{ ai_gen_id }}">
+              <a href="{{ block.settings.juguetes_link }}" class="ai-custom-header__menu-link-{{ ai_gen_id }}">
+                {{ block.settings.juguetes_title }}
+              </a>
+              <ul class="ai-custom-header__dropdown-{{ ai_gen_id }}">
+                {% if block.settings.juguetes_item_1_text != blank %}
+                  <li class="ai-custom-header__dropdown-item-{{ ai_gen_id }}">
+                    <a href="{{ block.settings.juguetes_item_1_link }}" class="ai-custom-header__dropdown-link-{{ ai_gen_id }}">
+                      {{ block.settings.juguetes_item_1_text }}
+                    </a>
+                  </li>
+                {% endif %}
+                {% if block.settings.juguetes_item_2_text != blank %}
+                  <li class="ai-custom-header__dropdown-item-{{ ai_gen_id }}">
+                    <a href="{{ block.settings.juguetes_item_2_link }}" class="ai-custom-header__dropdown-link-{{ ai_gen_id }}">
+                      {{ block.settings.juguetes_item_2_text }}
+                    </a>
+                  </li>
+                {% endif %}
+                {% if block.settings.juguetes_item_3_text != blank %}
+                  <li class="ai-custom-header__dropdown-item-{{ ai_gen_id }}">
+                    <a href="{{ block.settings.juguetes_item_3_link }}" class="ai-custom-header__dropdown-link-{{ ai_gen_id }}">
+                      {{ block.settings.juguetes_item_3_text }}
+                    </a>
+                  </li>
+                {% endif %}
+                {% if block.settings.juguetes_item_4_text != blank %}
+                  <li class="ai-custom-header__dropdown-item-{{ ai_gen_id }}">
+                    <a href="{{ block.settings.juguetes_item_4_link }}" class="ai-custom-header__dropdown-link-{{ ai_gen_id }}">
+                      {{ block.settings.juguetes_item_4_text }}
+                    </a>
+                  </li>
+                {% endif %}
+                {% if block.settings.juguetes_item_5_text != blank %}
+                  <li class="ai-custom-header__dropdown-item-{{ ai_gen_id }}">
+                    <a href="{{ block.settings.juguetes_item_5_link }}" class="ai-custom-header__dropdown-link-{{ ai_gen_id }}">
+                      {{ block.settings.juguetes_item_5_text }}
+                    </a>
+                  </li>
+                {% endif %}
+              </ul>
+            </li>
+          {% endif %}
+        </ul>
+      </nav>
+    </div>
+  {% endif %}
+</custom-header-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class CustomHeader{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+      }
+
+      connectedCallback() {
+        this.updateCartCount();
+        document.addEventListener('cart:updated', this.updateCartCount.bind(this));
+      }
+
+      updateCartCount() {
+        fetch('/cart.js')
+          .then(response => response.json())
+          .then(cart => {
+            const badge = this.querySelector('[data-cart-count]');
+            if (badge) {
+              badge.textContent = cart.item_count;
+            }
+          })
+          .catch(error => console.error('Error updating cart count:', error));
+      }
+    }
+
+    customElements.define('custom-header-{{ ai_gen_id }}', CustomHeader{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Custom header",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Logo"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image"
+    },
+    {
+      "type": "range",
+      "id": "logo_height",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Desktop logo height",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "mobile_logo_height",
+      "min": 10,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile logo height",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Search bar"
+    },
+    {
+      "type": "text",
+      "id": "search_placeholder",
+      "label": "Placeholder text",
+      "default": "Buscar"
+    },
+    {
+      "type": "range",
+      "id": "search_max_width",
+      "min": 200,
+      "max": 600,
+      "step": 50,
+      "unit": "px",
+      "label": "Maximum width",
+      "default": 400
+    },
+    {
+      "type": "range",
+      "id": "search_padding",
+      "min": 6,
+      "max": 16,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "search_border_radius",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "unit": "px",
+      "label": "Border radius",
+      "default": 25
+    },
+    {
+      "type": "range",
+      "id": "search_border_width",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "unit": "px",
+      "label": "Border width",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "search_font_size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size",
+      "default": 13
+    },
+    {
+      "type": "color",
+      "id": "search_background",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "search_text_color",
+      "label": "Text color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "search_placeholder_color",
+      "label": "Placeholder color",
+      "default": "#999999"
+    },
+    {
+      "type": "color",
+      "id": "search_border_color",
+      "label": "Border color",
+      "default": "#cccccc"
+    },
+    {
+      "type": "header",
+      "content": "Icons"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_location",
+      "label": "Show location selector",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "location_text",
+      "label": "Location text",
+      "default": "ESPAÑA"
+    },
+    {
+      "type": "url",
+      "id": "location_link",
+      "label": "Location link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_club",
+      "label": "Show club icon",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "club_text",
+      "label": "Club text",
+      "default": "EL CLUB"
+    },
+    {
+      "type": "url",
+      "id": "club_link",
+      "label": "Club link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stores",
+      "label": "Show stores icon",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "stores_text",
+      "label": "Stores text",
+      "default": "TIENDAS"
+    },
+    {
+      "type": "url",
+      "id": "stores_link",
+      "label": "Stores link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_favorites",
+      "label": "Show favorites icon",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "favorites_text",
+      "label": "Favorites text",
+      "default": "FAVORITOS"
+    },
+    {
+      "type": "url",
+      "id": "favorites_link",
+      "label": "Favorites link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account",
+      "label": "Show account icon",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "account_text",
+      "label": "Account text",
+      "default": "INICIAR SESIÓN"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart",
+      "label": "Show cart icon",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "cart_text",
+      "label": "Cart text",
+      "default": "MI CESTA"
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "min": 16,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Desktop icon size",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "mobile_icon_size",
+      "min": 16,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile icon size",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "icon_spacing",
+      "min": 5,
+      "max": 40,
+      "step": 5,
+      "unit": "px",
+      "label": "Desktop icon spacing",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "mobile_icon_spacing",
+      "min": 5,
+      "max": 20,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile icon spacing",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "label_font_size",
+      "min": 8,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "label": "Desktop label font size",
+      "default": 9
+    },
+    {
+      "type": "range",
+      "id": "mobile_label_font_size",
+      "min": 8,
+      "max": 14,
+      "step": 1,
+      "unit": "px",
+      "label": "Mobile label font size",
+      "default": 8
+    },
+    {
+      "type": "select",
+      "id": "label_text_transform",
+      "label": "Label text transform",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        }
+      ],
+      "default": "uppercase"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Icon color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "badge_background",
+      "label": "Cart badge background",
+      "default": "#ff0000"
+    },
+    {
+      "type": "color",
+      "id": "badge_text_color",
+      "label": "Cart badge text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Navigation menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_menu",
+      "label": "Show navigation menu",
+      "default": true
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "select",
+      "id": "menu_alignment",
+      "label": "Menu alignment",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "flex-end",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "menu_padding",
+      "min": 8,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "label": "Menu item padding",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "menu_item_spacing",
+      "min": 10,
+      "max": 50,
+      "step": 5,
+      "unit": "px",
+      "label": "Desktop menu spacing",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "mobile_menu_spacing",
+      "min": 10,
+      "max": 30,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile menu spacing",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "menu_font_size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Desktop font size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "mobile_menu_font_size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Mobile font size",
+      "default": 13
+    },
+    {
+      "type": "select",
+      "id": "menu_font_weight",
+      "label": "Font weight",
+      "options": [
+        {
+          "value": "400",
+          "label": "Normal"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi-bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
+      ],
+      "default": "500"
+    },
+    {
+      "type": "select",
+      "id": "menu_text_transform",
+      "label": "Text transform",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        }
+      ],
+      "default": "uppercase"
+    },
+    {
+      "type": "color",
+      "id": "menu_background",
+      "label": "Menu background",
+      "default": "#1a3a6b"
+    },
+    {
+      "type": "color",
+      "id": "menu_text_color",
+      "label": "Menu text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "menu_hover_color",
+      "label": "Menu hover color",
+      "default": "#cccccc"
+    },
+    {
+      "type": "color",
+      "id": "menu_border_color",
+      "label": "Menu border color",
+      "default": "#2a4a7b"
+    },
+    {
+      "type": "header",
+      "content": "Edades dropdown"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_edades_dropdown",
+      "label": "Show Edades dropdown",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "edades_title",
+      "label": "Edades menu title",
+      "default": "EDADES"
+    },
+    {
+      "type": "url",
+      "id": "edades_link",
+      "label": "Edades main link"
+    },
+    {
+      "type": "text",
+      "id": "edades_item_1_text",
+      "label": "Item 1 text"
+    },
+    {
+      "type": "url",
+      "id": "edades_item_1_link",
+      "label": "Item 1 link"
+    },
+    {
+      "type": "text",
+      "id": "edades_item_2_text",
+      "label": "Item 2 text"
+    },
+    {
+      "type": "url",
+      "id": "edades_item_2_link",
+      "label": "Item 2 link"
+    },
+    {
+      "type": "text",
+      "id": "edades_item_3_text",
+      "label": "Item 3 text"
+    },
+    {
+      "type": "url",
+      "id": "edades_item_3_link",
+      "label": "Item 3 link"
+    },
+    {
+      "type": "text",
+      "id": "edades_item_4_text",
+      "label": "Item 4 text"
+    },
+    {
+      "type": "url",
+      "id": "edades_item_4_link",
+      "label": "Item 4 link"
+    },
+    {
+      "type": "text",
+      "id": "edades_item_5_text",
+      "label": "Item 5 text"
+    },
+    {
+      "type": "url",
+      "id": "edades_item_5_link",
+      "label": "Item 5 link"
+    },
+    {
+      "type": "header",
+      "content": "Juguetes dropdown"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_juguetes_dropdown",
+      "label": "Show Juguetes dropdown",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "juguetes_title",
+      "label": "Juguetes menu title",
+      "default": "JUGUETES"
+    },
+    {
+      "type": "url",
+      "id": "juguetes_link",
+      "label": "Juguetes main link"
+    },
+    {
+      "type": "text",
+      "id": "juguetes_item_1_text",
+      "label": "Item 1 text"
+    },
+    {
+      "type": "url",
+      "id": "juguetes_item_1_link",
+      "label": "Item 1 link"
+    },
+    {
+      "type": "text",
+      "id": "juguetes_item_2_text",
+      "label": "Item 2 text"
+    },
+    {
+      "type": "url",
+      "id": "juguetes_item_2_link",
+      "label": "Item 2 link"
+    },
+    {
+      "type": "text",
+      "id": "juguetes_item_3_text",
+      "label": "Item 3 text"
+    },
+    {
+      "type": "url",
+      "id": "juguetes_item_3_link",
+      "label": "Item 3 link"
+    },
+    {
+      "type": "text",
+      "id": "juguetes_item_4_text",
+      "label": "Item 4 text"
+    },
+    {
+      "type": "url",
+      "id": "juguetes_item_4_link",
+      "label": "Item 4 link"
+    },
+    {
+      "type": "text",
+      "id": "juguetes_item_5_text",
+      "label": "Item 5 text"
+    },
+    {
+      "type": "url",
+      "id": "juguetes_item_5_link",
+      "label": "Item 5 link"
+    },
+    {
+      "type": "header",
+      "content": "Dropdown style"
+    },
+    {
+      "type": "color",
+      "id": "dropdown_background",
+      "label": "Dropdown background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "dropdown_text_color",
+      "label": "Dropdown text color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "dropdown_hover_background",
+      "label": "Dropdown hover background",
+      "default": "#f5f5f5"
+    },
+    {
+      "type": "color",
+      "id": "dropdown_hover_text_color",
+      "label": "Dropdown hover text color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "dropdown_font_size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Dropdown font size",
+      "default": 13
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#1a3a6b"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "top_row_padding",
+      "min": 10,
+      "max": 40,
+      "step": 5,
+      "unit": "px",
+      "label": "Desktop top/bottom padding",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "horizontal_padding",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "label": "Desktop horizontal padding",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding",
+      "min": 10,
+      "max": 30,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile top/bottom padding",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "mobile_horizontal_padding",
+      "min": 10,
+      "max": 40,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile horizontal padding",
+      "default": 15
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom header"
+    }
+  ]
+}
+{% endschema %}
